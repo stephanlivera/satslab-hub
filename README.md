@@ -6,6 +6,7 @@ The public project menu at <https://satslab.cc>. It links to the live SatsLab pr
 - [kids.satslab.cc](https://kids.satslab.cc): Tiny Tap Games
 - [race.satslab.cc](https://race.satslab.cc): SatsLab Hill Climb
 - [hodl.satslab.cc](https://hodl.satslab.cc): HODL or Fold
+- [mine.satslab.cc](https://mine.satslab.cc): Block Miner
 
 Plain static files with no build step, no JavaScript and no requests to other origins.
 
