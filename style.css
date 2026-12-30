@@ -1,0 +1,456 @@
+/* SatsLab hub. All styles live here: no inline styles, no external origins. */
+
+/* ---------- Fonts (IBM Plex, SIL OFL 1.1, see assets/fonts/OFL.txt) ---------- */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/IBMPlexSans-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --tb-bg: #0c0e12;
+  --tb-card: #12151c;
+  --tb-card-hover: #151922;
+  --tb-card-inset: #0a0d11;
+  --tb-border: #2a3142;
+  --tb-border-card: #3d4a63;
+  --tb-text: #e2e8f0;
+  --tb-text-muted: #a3b1c6;
+  --tb-text-dim: #8494ad; /* at least 5.9:1 on every surface above */
+  --tb-accent: #f59e0b;
+  --tb-accent-bright: #fbbf24;
+  --tb-cyan: #22d3ee;
+  --tb-positive: #34d399;
+
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--sans);
+  background: var(--tb-bg);
+  color: var(--tb-text);
+  line-height: 1.5;
+}
+
+/* Faint scanlines over the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.028) 2px,
+    rgba(0, 0, 0, 0.028) 4px
+  );
+}
+
+img { display: block; }
+
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+}
+
+/* Green status dot, always next to the word "Live" */
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--tb-positive);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: relative;
+  border: 1px solid var(--tb-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  margin-bottom: 1.75rem;
+}
+
+.header-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  opacity: 0.55;
+}
+
+/* Darkens the art towards the left so the header text stays readable */
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(12, 14, 18, 0.94) 0%,
+    rgba(12, 14, 18, 0.82) 38%,
+    rgba(12, 14, 18, 0.5) 68%,
+    rgba(12, 14, 18, 0.3) 100%
+  );
+}
+
+.header-panel {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+}
+
+/* Phones: brand and coin share the first row, the pill sits below. */
+.header-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--tb-accent) 0%, var(--tb-accent-bright) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+  color: var(--tb-bg);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tb-text-muted);
+  margin-top: 0.2rem;
+}
+
+.pill {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--tb-card-inset);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--tb-text-muted);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  border-radius: 0.25rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.coin {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--tb-border-card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Each item carries its own left divider. The first one in every row falls
+   outside the ticker's edge and is clipped, so wrapping never strands a "|". */
+.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+  overflow: hidden;
+  border: 1px solid var(--tb-border);
+  background: var(--tb-card-inset);
+  border-radius: 0.375rem;
+  padding: 0.55rem 0;
+  font-size: 0.8125rem;
+}
+
+.ticker div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-left: -1px;
+  padding: 0 0.85rem;
+  border-left: 1px solid var(--tb-border-card);
+  line-height: 1.35;
+}
+
+.ticker dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tb-text-dim);
+}
+
+.ticker dd {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--tb-text);
+}
+
+/* ---------- Project cards ---------- */
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tb-text-dim);
+  margin-bottom: 0.75rem;
+}
+
+.projects {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  position: relative; /* anchors the stretched link below */
+  display: grid;
+  background: var(--tb-card);
+  border: 1px solid var(--tb-border-card);
+  border-left: 3px solid var(--tb-cyan);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.card-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: var(--tb-card-inset);
+}
+
+/* For art whose subject sits on the left: keeps it in frame when cropped */
+.card-art-left { object-position: 10% center; }
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.15rem 1.15rem;
+  min-width: 0;
+}
+
+.card-kicker {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tb-cyan);
+}
+
+.live { color: var(--tb-positive); }
+
+.live .dot {
+  margin-right: 0.45rem;
+  vertical-align: 0.06em;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch the title link over the whole card: one big tap target, while the
+   link's accessible name stays just the project title. */
+.card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.3rem;
+}
+
+.card-desc {
+  font-size: 0.9375rem;
+  color: var(--tb-text-muted);
+  max-width: 38rem;
+}
+
+.card-meta {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--tb-text-dim);
+}
+
+.open {
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 0.25rem;
+  padding: 0.35rem 0.7rem;
+  color: var(--tb-accent-bright);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.arrow { display: inline-block; }
+
+/* ---------- Card states ---------- */
+
+@media (hover: hover) {
+  .card:hover {
+    background: var(--tb-card-hover);
+    border-color: rgba(34, 211, 238, 0.55);
+    border-left-color: var(--tb-cyan);
+  }
+
+  .card:hover .open {
+    background: var(--tb-accent-bright);
+    border-color: var(--tb-accent-bright);
+    color: var(--tb-bg);
+  }
+}
+
+.card-title a:focus-visible { outline: none; }
+
+/* Drawn inside the card edge so the card's overflow does not clip it */
+.card-title a:focus-visible::after {
+  outline: 3px solid var(--tb-accent-bright);
+  outline-offset: -3px;
+}
+
+.card:active { background: var(--tb-card-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+  .open { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .arrow { transition: transform 0.15s ease; }
+
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-2px); }
+    .card:hover .arrow { transform: translateX(3px); }
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--tb-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--tb-text-dim);
+}
+
+.footer-mark {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 480px) {
+  .header-top { grid-template-columns: 1fr auto auto; }
+  .pill { grid-row: auto; grid-column: auto; }
+}
+
+@media (min-width: 640px) {
+  .shell { padding: 2.25rem 1.5rem 2.5rem; }
+  .header-panel { padding: 1.15rem 1.25rem 1.25rem; }
+  .header-top { margin-bottom: 1.1rem; }
+  h1 { font-size: 2rem; }
+
+  .card { grid-template-columns: 240px 1fr; }
+
+  /* The text sets the row height; the art fills it */
+  .card-art {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 180px;
+  }
+
+  .card-body { padding: 1.15rem 1.35rem 1.2rem; }
+}
+
+@media (min-width: 900px) {
+  .card { grid-template-columns: 320px 1fr; }
+}

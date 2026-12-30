@@ -2,358 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SatsLab — projects</title>
-  <meta name="description" content="SatsLab project menu: Bitcoin Power Law dashboard, Tiny Tap Games for kids, and SatsLab Hill Climb.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SatsLab | Bitcoin Power Law, Tiny Tap Games, Hill Climb</title>
+  <meta name="description" content="SatsLab project menu: the Bitcoin Power Law dashboard, Tiny Tap Games for young kids, and the SatsLab Hill Climb arcade game.">
+  <link rel="canonical" href="https://satslab.cc/">
+  <meta name="theme-color" content="#0c0e12">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Link previews. og:image must stay an absolute URL. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SatsLab">
+  <meta property="og:url" content="https://satslab.cc/">
+  <meta property="og:title" content="SatsLab: live projects">
+  <meta property="og:description" content="A Bitcoin Power Law dashboard, tap games for young kids, and a hill climb arcade game.">
+  <meta property="og:image" content="https://satslab.cc/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SatsLab live projects: Bitcoin Power Law dashboard, Tiny Tap Games, and SatsLab Hill Climb.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --tb-bg: #0c0e12;
-      --tb-card: #12151c;
-      --tb-card-inset: #0a0d11;
-      --tb-border: #2a3142;
-      --tb-text: #e2e8f0;
-      --tb-text-muted: #94a3b8;
-      --tb-text-dim: #64748b;
-      --tb-accent: #f59e0b;
-      --tb-accent-bright: #fbbf24;
-      --tb-cyan: #22d3ee;
-      --tb-positive: #34d399;
-    }
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body { min-height: 100%; }
-
-    body {
-      font-family: "IBM Plex Sans", system-ui, sans-serif;
-      background: var(--tb-bg);
-      color: var(--tb-text);
-      line-height: 1.5;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.028) 2px,
-        rgba(0, 0, 0, 0.028) 4px
-      );
-    }
-
-    .shell {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
-    }
-
-    @media (min-width: 640px) {
-      .shell { padding: 2.5rem 1.5rem 4rem; }
-    }
-
-    .header {
-      position: relative;
-      border: 1px solid var(--tb-border);
-      border-radius: 0.375rem;
-      overflow: hidden;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-      margin-bottom: 1.5rem;
-    }
-
-    .header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("/assets/header-corridor.jpg");
-      background-size: cover;
-      background-position: 70% center;
-      opacity: 0.42;
-    }
-
-    .header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(12, 14, 18, 0.94) 0%,
-        rgba(12, 14, 18, 0.82) 38%,
-        rgba(12, 14, 18, 0.58) 68%,
-        rgba(12, 14, 18, 0.42) 100%
-      );
-    }
-
-    .header-panel {
-      position: relative;
-      z-index: 1;
-      padding: 0.95rem 1rem 0.85rem;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.85rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      min-width: 0;
-    }
-
-    .logo {
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 0.375rem;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--tb-accent) 0%, var(--tb-accent-bright) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
-      color: #0c0e12;
-      font-weight: 700;
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-
-    h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    @media (min-width: 640px) {
-      h1 { font-size: 1.85rem; }
-    }
-
-    .subtitle {
-      font-size: 0.6875rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--tb-text-dim);
-      margin-top: 0.2rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--tb-card-inset);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--tb-text-muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.6875rem;
-      letter-spacing: 0.04em;
-      border-radius: 0.25rem;
-      padding: 0.4rem 0.75rem;
-    }
-
-    .pill-dot {
-      width: 0.45rem;
-      height: 0.45rem;
-      border-radius: 50%;
-      background: var(--tb-positive);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
-    }
-
-    .coin {
-      width: 3.25rem;
-      height: 3.25rem;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--tb-border);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .ticker {
-      border: 1px solid var(--tb-border);
-      background: var(--tb-card-inset);
-      border-radius: 0.375rem;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.75rem;
-      color: var(--tb-text-muted);
-      padding: 0.5rem 0.85rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.15rem 0;
-    }
-
-    .ticker span { display: inline-flex; align-items: baseline; }
-
-    .t-label {
-      font-family: "IBM Plex Sans", sans-serif;
-      font-size: 0.625rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--tb-text-dim);
-      margin-right: 0.35rem;
-    }
-
-    .t-val { color: var(--tb-text); font-weight: 500; }
-    .t-sep { color: var(--tb-border); padding: 0 0.65rem; }
-
-    .section-label {
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--tb-text-dim);
-      margin: 0 0 0.75rem;
-    }
-
-    .projects {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .card {
-      display: grid;
-      grid-template-columns: 1fr;
-      background: var(--tb-card);
-      border: 1px solid #3d4a63;
-      border-left: 3px solid var(--tb-cyan);
-      border-radius: 0.5rem;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      box-shadow:
-        0 0 0 1px rgba(34, 211, 238, 0.06),
-        0 1px 0 rgba(255, 255, 255, 0.04) inset,
-        0 12px 40px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(34, 211, 238, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .card:focus-visible {
-      outline: 2px solid var(--tb-cyan);
-      outline-offset: 3px;
-    }
-
-    @media (min-width: 720px) {
-      .card { grid-template-columns: 280px 1fr; }
-    }
-
-    .card-art {
-      display: block;
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      background: var(--tb-card-inset);
-    }
-
-    @media (min-width: 720px) {
-      .card-art { height: 100%; min-height: 180px; }
-    }
-
-    .card-body {
-      padding: 1.15rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .card-kicker {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.625rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--tb-cyan);
-      font-family: "IBM Plex Mono", monospace;
-    }
-
-    .card-kicker .live {
-      color: var(--tb-positive);
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-
-    .card-desc {
-      font-size: 0.8125rem;
-      color: var(--tb-text-muted);
-      max-width: 36rem;
-    }
-
-    .card-meta {
-      margin-top: auto;
-      padding-top: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.6875rem;
-      color: var(--tb-text-dim);
-    }
-
-    .open {
-      color: var(--tb-accent-bright);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .footnote {
-      margin-top: 1.25rem;
-      font-size: 0.75rem;
-      color: var(--tb-text-dim);
-    }
-
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--tb-border);
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.6875rem;
-      color: var(--tb-text-dim);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card { transition: none; }
-      .card:hover { transform: none; }
-    }
-  </style>
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <div class="shell">
     <header class="header">
+      <img class="header-art" src="/assets/header-corridor.webp" alt="" width="1280" height="720" fetchpriority="high">
       <div class="header-panel">
         <div class="header-top">
           <div class="brand">
@@ -363,77 +42,94 @@
               <p class="subtitle">Live projects</p>
             </div>
           </div>
-          <div class="header-right">
-            <div class="pill"><span class="pill-dot" aria-hidden="true"></span>LIVE · satslab.cc</div>
-            <img class="coin" src="/assets/mark-bitcoin.jpg" alt="" width="52" height="52">
-          </div>
+          <p class="pill"><span class="dot" aria-hidden="true"></span>LIVE · satslab.cc</p>
+          <img class="coin" src="/assets/mark-bitcoin.webp" alt="" width="160" height="160">
         </div>
-        <div class="ticker" aria-label="Desk snapshot">
-          <span><span class="t-label">Desk</span><span class="t-val">SatsLab</span></span>
-          <span class="t-sep" aria-hidden="true">|</span>
-          <span><span class="t-label">Projects</span><span class="t-val">3 live</span></span>
-          <span class="t-sep" aria-hidden="true">|</span>
-          <span><span class="t-label">Hosts</span><span class="t-val">powerlaw · kids · race</span></span>
-        </div>
+        <!-- Update the count and hosts here when a project is added or removed. -->
+        <dl class="ticker">
+          <div><dt>Desk</dt><dd>SatsLab</dd></div>
+          <div><dt>Projects</dt><dd>3 live</dd></div>
+          <div><dt>Hosts</dt><dd>powerlaw · kids · race</dd></div>
+        </dl>
       </div>
     </header>
 
-    <p class="section-label">Projects</p>
+    <main>
+      <h2 class="section-label">Projects</h2>
 
-    <div class="projects">
-      <a class="card" href="https://powerlaw.satslab.cc">
-        <img class="card-art" src="/assets/project-powerlaw.jpg" alt="" width="640" height="360">
-        <div class="card-body">
-          <div class="card-kicker"><span class="live">Live</span> · Quantile model</div>
-          <div class="card-title">Bitcoin Power Law dashboard</div>
-          <p class="card-desc">
-            Giovanni Santostasi–style power-law corridor on daily Bitcoin closes:
-            Q50 quantile regression, residual bands, year-end projections, and live stats.
-          </p>
-          <div class="card-meta">
-            <span>powerlaw.satslab.cc</span>
-            <span class="open">OPEN →</span>
+      <!--
+        One <li class="card"> per project, each self-contained.
+        To add one, copy a whole block; see "Adding a project" in README.md.
+        Card art is decorative, so its alt stays empty.
+      -->
+      <ul class="projects" role="list">
+
+        <!-- Project: Bitcoin Power Law dashboard -->
+        <li class="card">
+          <img class="card-art" src="/assets/project-powerlaw-720.webp"
+               srcset="/assets/project-powerlaw-720.webp 720w, /assets/project-powerlaw-1080.webp 1080w"
+               sizes="(min-width: 640px) 360px, calc(100vw - 2rem)"
+               alt="" width="720" height="405">
+          <div class="card-body">
+            <p class="card-kicker"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span> · Quantile model</p>
+            <h3 class="card-title"><a href="https://powerlaw.satslab.cc/">Bitcoin Power Law dashboard</a></h3>
+            <p class="card-desc">
+              Giovanni Santostasi–style power-law corridor on daily Bitcoin closes:
+              Q50 quantile regression, residual bands, year-end projections, and live stats.
+            </p>
+            <div class="card-meta">
+              <span>powerlaw.satslab.cc</span>
+              <span class="open" aria-hidden="true">OPEN <span class="arrow">→</span></span>
+            </div>
           </div>
-        </div>
-      </a>
+        </li>
 
-      <a class="card" href="https://kids.satslab.cc">
-        <img class="card-art" src="/assets/project-tinytap.jpg" alt="" width="640" height="360">
-        <div class="card-body">
-          <div class="card-kicker"><span class="live">Live</span> · Kids games</div>
-          <div class="card-title">Tiny Tap Games</div>
-          <p class="card-desc">
-            Short educational tap games for young kids: counting, colours, shapes,
-            and peekaboo. No accounts, ads, or tracking.
-          </p>
-          <div class="card-meta">
-            <span>kids.satslab.cc</span>
-            <span class="open">OPEN →</span>
+        <!-- Project: Tiny Tap Games -->
+        <li class="card">
+          <img class="card-art" src="/assets/project-tinytap-720.webp"
+               srcset="/assets/project-tinytap-720.webp 720w, /assets/project-tinytap-1080.webp 1080w"
+               sizes="(min-width: 640px) 360px, calc(100vw - 2rem)"
+               alt="" width="720" height="405" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="card-kicker"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span> · Kids games</p>
+            <h3 class="card-title"><a href="https://kids.satslab.cc/">Tiny Tap Games</a></h3>
+            <p class="card-desc">
+              Eleven short educational tap games for young kids, including counting, letters,
+              shapes, peekaboo, and finger paint. No accounts, ads, or tracking.
+            </p>
+            <div class="card-meta">
+              <span>kids.satslab.cc</span>
+              <span class="open" aria-hidden="true">OPEN <span class="arrow">→</span></span>
+            </div>
           </div>
-        </div>
-      </a>
+        </li>
 
-      <a class="card" href="https://race.satslab.cc">
-        <img class="card-art" src="/assets/project-race.jpg" alt="" width="640" height="360">
-        <div class="card-body">
-          <div class="card-kicker"><span class="live">Live</span> · Arcade game</div>
-          <div class="card-title">SatsLab Hill Climb</div>
-          <p class="card-desc">
-            2D side-view hill climb racing: climb endless hills, grab fuel and sats,
-            and land flips across Alpine Ridge, Desert Dunes, and Lunar Crater.
-          </p>
-          <div class="card-meta">
-            <span>race.satslab.cc</span>
-            <span class="open">OPEN →</span>
+        <!-- Project: SatsLab Hill Climb -->
+        <li class="card">
+          <img class="card-art card-art-left" src="/assets/project-race-720.webp"
+               srcset="/assets/project-race-720.webp 720w, /assets/project-race-1080.webp 1080w"
+               sizes="(min-width: 640px) 360px, calc(100vw - 2rem)"
+               alt="" width="720" height="405" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="card-kicker"><span class="live"><span class="dot" aria-hidden="true"></span>Live</span> · Arcade game</p>
+            <h3 class="card-title"><a href="https://race.satslab.cc/">SatsLab Hill Climb</a></h3>
+            <p class="card-desc">
+              2D side-view hill climb racing: grab fuel and sats, and land flips across Alpine Ridge,
+              Desert Dunes, and Lunar Crater. Story mode, Garage upgrades, and a Daily challenge.
+            </p>
+            <div class="card-meta">
+              <span>race.satslab.cc</span>
+              <span class="open" aria-hidden="true">OPEN <span class="arrow">→</span></span>
+            </div>
           </div>
-        </div>
-      </a>
-    </div>
+        </li>
 
-    <p class="footnote">This menu is the hub; each project keeps its own hostname.</p>
+      </ul>
+    </main>
 
-    <footer>
-      <span>SATSLAB</span>
+    <footer class="footer">
+      <p class="footer-mark">SATSLAB</p>
+      <p>This menu is the hub; each project keeps its own hostname.</p>
     </footer>
   </div>
 </body>
