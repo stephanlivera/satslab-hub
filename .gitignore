@@ -1,0 +1,17 @@
+# Local preview screenshots
+preview-*.png
+live-*.png
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Never commit secrets or private material
+.env
+.env.*
+*.pem
+*.key
