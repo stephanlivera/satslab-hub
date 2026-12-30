@@ -5,6 +5,7 @@ The public project menu at <https://satslab.cc>. It links to the live SatsLab pr
 - [powerlaw.satslab.cc](https://powerlaw.satslab.cc): Bitcoin Power Law dashboard
 - [kids.satslab.cc](https://kids.satslab.cc): Tiny Tap Games
 - [race.satslab.cc](https://race.satslab.cc): SatsLab Hill Climb
+- [hodl.satslab.cc](https://hodl.satslab.cc): HODL or Fold
 
 Plain static files with no build step, no JavaScript and no requests to other origins.
 
